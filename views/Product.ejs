@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+<body>
+  <div class="Container">
+    <button class="add_btn">ADD</button>
+    <dialog class="add_dialog">
+    <form action="/products" method="post" >
+      <label for="name">ProductNamw</label>
+       <input type="text" id="name" name="name" required>
+       <label for="price">Price</label>
+       <input type="number" id="price" name="price" required>
+       <label for="description">Description</label>
+       <input type="text" id="description" name="discription" required>
+       <label for="quantity">Quantity</label>
+       <input type="number" id="quantity" name="quantity" required>
+       <label for="avaliability">Availability</label>
+       <input type="checkbox" id="avaliability" name="avaliable">
+      <br>
+      <button type="button" class="btn_closed">Close</button>
+      <button type="submit" class="btn_submit">Save</button>
+    </form>
+    </dialog>
+    <% products.forEach(function(pro) { %>
+      <div class="sub_container">
+        <ul>
+          <li>Product id: <%= pro.pid %></li>
+          <li>Product Name: <%= pro.productname %></li>
+          <li>Price: <%= pro.productprice %></li>
+          <li>
+            Availability: <%= pro.avaliability ? 'Available' : 'Not Available' %>
+          </li>
+        </ul>
+        <!-- Update the button to navigate to /products/:id -->
+          <a href="/products/<%= pro.pid %>">
+           <button>View Details</button>
+          </a>
+           <a href="/Delete/<%= pro.pid %>"><button class="delete_btn" type="submit">Delete</button></a>
+            
+      </div>
+    <% }); %>
+    </div>
+    <script>
+      const addButton=document.querySelector('.add_btn');
+      const dialog=document.querySelector('.add_dialog');
+      const closed=document.querySelector('.btn_closed');   
+
+      addButton.addEventListener('click',()=>{
+        dialog.showModal();
+      });
+      closed.addEventListener('click',()=>{
+        dialog.close();
+      });
+    </script>
+</body>
+</html>

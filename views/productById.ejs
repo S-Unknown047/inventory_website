@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Product</title>
+</head>
+<body>
+  <div class="sub_container">
+    <ul>
+      <li>Product Name: <%= product.productname %></li>
+      <li>Prize: <%= product.productprice %></li>
+      <li>Description: <%= product.productdiscription %></li>
+      <li>Availability: <%= product.avaliability ? 'Available' : 'Not Available' %></li>
+      <li>Quantity: <%= product.quantity %></li>
+    </ul>
+    <button class="price_edit" type="button">Update</button>
+    <dialog class="update_dialog">
+
+      <form method="post" action='/products/<%= product.pid %>'>
+        <label for="name">Product Name</label>
+         <input type="text" id="name" name="name" value="<%= product.productname %>" disabled>
+         <label for="price">Price</label>
+        <input type="number" id="price" name="price" value="<%= product.productprice %>">
+         <label for="description">Description</label>
+         <input type="text" id="description" name="discription" value="<%= product.productdiscription %>">
+         <label for="quantity">Quantity</label>
+         <input type="number" id="quantity" name="quantity" value="<%= product.quantity %>">
+         <label for="avaliability">Availability</label>
+         <input type="checkbox" id="avaliability" name="avaliable" <%= product.avaliability ? 'checked' : '' %>>
+        <br>
+        <button type="button" class="btn_closed">Close</button>
+        <button type="submit" class="btn_submit">Save</button>
+      </form>
+    </dialog>
+    <script>
+      const priceBtn = document.querySelector('.price_edit');
+      const closed = document.querySelector('.btn_closed');
+      const values = document.querySelector('#price');
+      const btn_save=document.querySelector('.btn_submit');
+      const dialog=document.querySelector('.update_dialog');
+      console.log("dialog ="+priceBtn);
+      console.log("priceBtn ="+priceBtn);
+      console.log("closed ="+closed);
+
+      if (priceBtn) {
+        priceBtn.addEventListener('click', () => {
+          dialog.showModal();
+        });
+      }
+
+      if (closed) {
+        closed.addEventListener('click', () => {
+          dialog.close();
+        });
+      }
+      
+
+  </script>
+  </div>
+</body>
+</html>
